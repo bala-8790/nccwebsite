@@ -10,7 +10,7 @@ from flask import (Flask, flash, make_response, g, redirect, render_template,
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / 'front end'
+FRONTEND_DIR = BASE_DIR / 'frontend'
 DATABASE = BASE_DIR / 'ncc_portal.db'
 IMAGE_DIR = FRONTEND_DIR / 'static' / 'images'
 GALLERY_EXCLUDES = {'college.png', 'ncclogo.png', 'vijay sir ncc.png'}
