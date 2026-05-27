@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KU NCC </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-logo">
+            <img src="{{ url_for('static', filename='images/college.png') }}"
+                 class="logo"
+                 alt="KU College logo">
+        </div>
+
+        <div class="header-title">
+
+            <h1>
+                KU COLLEGE OF ENGINEERING AND TECHNOLOGY
+            </h1>
+
+            <h2>
+                1(T), CTR WARANGAL
+            </h2>
+
+        </div>
+
+        <div class="header-logo">
+            <img src="{{ url_for('static', filename='images/ncclogo.png') }}"
+                 class="logo"
+                 alt="NCC logo">
+        </div>
+
+    </header>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a href="/">HOME</a>
+
+        <a href="/about">ABOUT NCC</a>
+
+        <a href="/camps">CAMPS</a>
+
+        <a href="/syllabus">SYLLABUS</a>
+
+        <a href="/events">EVENTS</a>
+
+        <a href="/enrollment">ENROLLMENT</a>
+
+        <a href="/gallery">GALLERY</a>
+
+        <a href="/contact">CONTACT</a>
+
+        {% if current_cadet %}
+
+        <a href="/cadet-dashboard">DASHBOARD</a>
+
+        {% endif %}
+
+        {% if current_admin %}
+
+        <a href="/admin">ADMIN</a>
+
+        {% endif %}
+
+    </nav>
+
+    {% if current_cadet or current_admin %}
+
+    <div class="account-bar">
+        <span>
+            Logged in as
+            {% if current_cadet %}
+            {{ current_cadet.name }} (Cadet)
+            {% else %}
+            {{ current_admin.name }} (Admin)
+            {% endif %}
+        </span>
+
+        <form action="{{ url_for('logout') }}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    {% endif %}
+
+    {% if request.endpoint == 'home' %}
+
+    <div class="flash-news">
+
+        <div class="flash-label">
+            FLASH NEWS
+        </div>
+
+        <div class="flash-text">
+
+            <marquee>
+
+                Welcome to NCC Portal |
+                CATC Registration Open |
+                Republic Day Camp Updates Available
+
+            </marquee>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+    <div class="flash-messages">
+
+        {% for category, message in messages %}
+
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        NCC Website &copy; 2026 | All Rights Reserved
+
+    </footer>
+
+</body>
+
+</html>

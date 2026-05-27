@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <h1>Photo Gallery</h1>
+
+    <div class="event-folder-grid">
+
+        {% for event in gallery_events %}
+
+        <section class="event-folder">
+            <div class="event-folder-header">
+                <i class="fa-solid fa-folder"></i>
+                <h2>{{ event.name }}</h2>
+                <span>{{ event.images|length }} photos</span>
+            </div>
+
+            {% with gallery_images = event.images %}
+            {% include "partials/gallery_carousel.html" %}
+            {% endwith %}
+        </section>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

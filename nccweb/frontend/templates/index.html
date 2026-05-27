@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <div class="box">
+
+        <div class="box-header">
+            Associate NCC Officer
+        </div>
+
+        <div class="box-content officer-card">
+
+            <img src="{{ url_for('static', filename='images/Vijay sir ncc.PNG') }}"
+                 class="officer-img"
+                 alt="Lt. Dr. K. Vijay Kumar">
+
+            <h3>Lt. Dr. K. Vijay Kumar</h3>
+
+            <p>
+                NCC ANO Officer
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                8074972649
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                drkvijay3004@gmail.com
+            </p>
+
+            <a class="view-more-btn" href="{{ url_for('officer_profile') }}">
+                View More
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-header">
+            PHOTO GALLERY
+        </div>
+
+        <div class="box-content">
+
+            {% include "partials/gallery_carousel.html" %}
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-header">
+            LOGIN
+        </div>
+
+        <div class="box-content">
+
+            <form class="login-box"
+                  action="{{ url_for('login') }}"
+                  method="post">
+
+                <input type="text"
+                       name="cadet_id"
+                       placeholder="Cadet ID or Email"
+                       autocomplete="username"
+                       required>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       autocomplete="current-password"
+                       required>
+
+                <select name="login_type" required>
+                    <option value="cadet">Cadet Login</option>
+                    <option value="admin">Admin Login</option>
+                </select>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container officer-detail">
+
+    <h1>Associate NCC Officer</h1>
+
+    <div class="officer-detail-grid">
+
+        <div class="officer-detail-photo">
+            <img src="{{ url_for('static', filename='images/Vijay sir ncc.PNG') }}"
+                 alt="Lt. Dr. K. Vijay Kumar">
+        </div>
+
+        <div class="officer-detail-info">
+            <h2>Lt. Dr. K. Vijay Kumar</h2>
+            <p><strong>Designation:</strong> NCC ANO Officer</p>
+            <p><strong>Unit:</strong> 1(T), CTR Warangal</p>
+            <p><strong>Institution:</strong> KU College of Engineering and Technology</p>
+            <p><strong>Phone:</strong> 8074972649</p>
+            <p><strong>Email:</strong> drkvijay3004@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="detail-section">
+        <h2>Role and Responsibilities</h2>
+        <p>
+            The Associate NCC Officer guides cadets in discipline, leadership,
+            service, parade training, camp preparation and participation in
+            national integration activities. The officer coordinates cadet
+            training schedules, attendance, events, certificate preparation and
+            communication between the NCC unit and college.
+        </p>
+    </div>
+
+    <div class="detail-section">
+        <h2>Cadet Development Focus</h2>
+        <ul>
+            <li>Building discipline, punctuality and confidence among cadets.</li>
+            <li>Preparing cadets for B Certificate and C Certificate activities.</li>
+            <li>Encouraging social service, awareness drives and campus events.</li>
+            <li>Supporting participation in camps, parades and leadership programs.</li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}

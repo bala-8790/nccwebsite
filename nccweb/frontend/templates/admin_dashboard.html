@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container dashboard-page">
+
+    <h1>Admin Attendance</h1>
+
+    <div class="admin-grid">
+
+        <div class="dashboard-card">
+            <h2>Generate Code</h2>
+            <form class="attendance-form"
+                  action="{{ url_for('create_attendance_code') }}"
+                  method="post">
+                <label for="attendance_date">Date</label>
+                <input id="attendance_date"
+                       type="date"
+                       name="attendance_date"
+                       value="{{ selected_date }}"
+                       required>
+
+                <label for="attendance_code">Code</label>
+                <input id="attendance_code"
+                       type="text"
+                       name="attendance_code"
+                       placeholder="Leave blank for auto code">
+
+                <button type="submit">Save Attendance Code</button>
+            </form>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Today Code</h2>
+            {% if active_code %}
+            <p class="attendance-code">{{ active_code.code }}</p>
+            <p>Share this code only during attendance time.</p>
+            {% else %}
+            <p>No attendance code generated for this date.</p>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Daily Summary</h2>
+            <p><strong>Date:</strong> {{ selected_date }}</p>
+            <p><strong>Present:</strong> {{ present_count }}</p>
+            <p><strong>Total Cadets:</strong> {{ total_cadets }}</p>
+        </div>
+
+    </div>
+
+    <form class="report-filter" method="get" action="{{ url_for('admin_dashboard') }}">
+        <label for="report_date">Report Date</label>
+        <input id="report_date"
+               type="date"
+               name="date"
+               value="{{ selected_date }}"
+               required>
+        <button type="submit">Generate Report</button>
+        <button class="pdf-button"
+                type="submit"
+                formaction="{{ url_for('attendance_report_pdf') }}">
+            Generate PDF
+        </button>
+    </form>
+
+    <div class="report-table-wrap">
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>Cadet ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Unit</th>
+                    <th>Status</th>
+                    <th>Marked At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cadet in report %}
+                <tr>
+                    <td>{{ cadet.cadet_id }}</td>
+                    <td>{{ cadet.name }}</td>
+                    <td>{{ cadet.email }}</td>
+                    <td>{{ cadet.unit }}</td>
+                    <td>
+                        {% if cadet.marked_at %}
+                        <span class="status-pill">Present</span>
+                        {% else %}
+                        <span class="status-pill absent">Absent</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ cadet.marked_at or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

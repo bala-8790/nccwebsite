@@ -1,0 +1,16 @@
+{% if gallery_images %}
+<div class="photo-carousel">
+    <div class="photo-track">
+        {% for image in gallery_images %}
+        <img src="{{ url_for('static', filename=image) }}"
+             alt="NCC gallery photo">
+        {% endfor %}
+        {% for image in gallery_images %}
+        <img src="{{ url_for('static', filename=image) }}"
+             alt="NCC gallery photo">
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<p>No gallery photos available.</p>
+{% endif %}

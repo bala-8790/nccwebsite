@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <h1>NCC Enrollment</h1>
+
+    <div class="detail-section">
+        <h2>Enrollment Information</h2>
+        <p>
+            NCC enrollment is handled by the college NCC unit. Interested
+            students must contact the Associate NCC Officer during the announced
+            enrollment period and complete document verification, physical
+            fitness checks and unit-level selection.
+        </p>
+    </div>
+
+    <div class="content-grid">
+        <div class="info-panel">
+            <h2>Eligibility</h2>
+            <p>Regular college students with discipline, fitness and interest in NCC activities may apply.</p>
+        </div>
+        <div class="info-panel">
+            <h2>Documents</h2>
+            <p>College ID, recent photo, academic details and identity proof are required for verification.</p>
+        </div>
+        <div class="info-panel">
+            <h2>Selection</h2>
+            <p>Selection depends on availability, physical standards, interest and NCC unit guidelines.</p>
+        </div>
+    </div>
+
+    <form class="enroll-form">
+
+        <input type="text"
+               placeholder="Full Name">
+
+        <input type="text"
+               placeholder="Roll Number">
+
+        <input type="email"
+               placeholder="Email">
+
+        <input type="text"
+               placeholder="Department">
+
+        <select>
+
+            <option>Select Year</option>
+
+            <option>1st Year</option>
+
+            <option>2nd Year</option>
+
+  
+
+        </select>
+
+        <button type="submit">
+            Apply Enrollment
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
